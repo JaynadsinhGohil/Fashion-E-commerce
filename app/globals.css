@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: var(--elera-bg);
+  --color-offwhite: var(--elera-surface);
+  --color-beige: var(--elera-beige);
+  --color-obsidian: var(--elera-ink);
+  --color-charcoal: var(--elera-charcoal);
+  --color-stone: var(--elera-stone);
+  --color-champagne: var(--elera-champagne);
+  --color-hairline: var(--elera-border);
+  --color-success: var(--elera-success);
+  --color-error: var(--elera-error);
+  --color-warning: var(--elera-warning);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+}
+
+:root {
+  --elera-bg: #faf8f5;
+  --elera-surface: #f4efea;
+  --elera-beige: #e8dfd5;
+  --elera-ink: #0f0e0d;
+  --elera-charcoal: #2c2a29;
+  --elera-stone: #6e6a65;
+  --elera-champagne: #c5a880;
+  --elera-border: #ddd5ca;
+  --elera-success: #3d5a45;
+  --elera-error: #8c3b3b;
+  --elera-warning: #8c6d46;
+
+  --background: var(--elera-bg);
+  --foreground: var(--elera-ink);
+  --card: var(--elera-surface);
+  --card-foreground: var(--elera-ink);
+  --popover: var(--elera-bg);
+  --popover-foreground: var(--elera-ink);
+  --primary: var(--elera-ink);
+  --primary-foreground: var(--elera-bg);
+  --secondary: var(--elera-beige);
+  --secondary-foreground: var(--elera-ink);
+  --muted: var(--elera-surface);
+  --muted-foreground: var(--elera-stone);
+  --accent: var(--elera-beige);
+  --accent-foreground: var(--elera-ink);
+  --destructive: var(--elera-error);
+  --border: var(--elera-border);
+  --input: var(--elera-border);
+  --ring: var(--elera-champagne);
+  --radius: 2px;
+}
+
+.dark {
+  --elera-bg: #0e0d0c;
+  --elera-surface: #181615;
+  --elera-beige: #23201e;
+  --elera-ink: #f5f0e8;
+  --elera-charcoal: #d8d0c5;
+  --elera-stone: #9e968d;
+  --elera-champagne: #c8a97e;
+  --elera-border: #2e2a27;
+  --elera-success: #7ea888;
+  --elera-error: #d87a7a;
+  --elera-warning: #d5b485;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--elera-bg);
+    color: var(--elera-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-300 selection:bg-champagne/30 selection:text-obsidian;
+    overflow-x: clip;
+  }
+}
+
+/* Luxury editorial micro-utilities */
+.editorial-label {
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.editorial-display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+}
+
+.hairline-underline {
+  position: relative;
+}
+
+.hairline-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hairline-underline:hover::after,
+.hairline-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hairline-underline::after {
+    transition: none;
+  }
+}
