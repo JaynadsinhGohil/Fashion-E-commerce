@@ -26,7 +26,7 @@ export function SizeGuideDialog({
           Size Guide
         </button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl border-hairline bg-ivory text-obsidian sm:rounded-none">
+      <DialogContent className="max-h-[90dvh] max-w-xl overflow-y-auto border-hairline bg-ivory text-obsidian sm:rounded-none">
         <DialogHeader>
           <p className="editorial-label text-stone">Garment Measurements</p>
           <DialogTitle className="font-serif text-3xl font-light">

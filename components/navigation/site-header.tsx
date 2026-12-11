@@ -127,14 +127,14 @@ export function SiteHeader() {
             : "border-b border-hairline bg-ivory/95 text-obsidian backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:h-20 lg:px-12">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-8 lg:h-20 lg:px-12">
           {/* Mobile menu button + Search */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex size-9 items-center justify-center transition-opacity hover:opacity-70"
+              className="inline-flex size-8 items-center justify-center transition-opacity hover:opacity-70 sm:size-9"
             >
               <Menu className="size-5 stroke-[1.5]" />
             </button>
@@ -142,7 +142,7 @@ export function SiteHeader() {
               type="button"
               onClick={openSearch}
               aria-label="Search catalog"
-              className="inline-flex size-9 items-center justify-center transition-opacity hover:opacity-70"
+              className="inline-flex size-8 items-center justify-center transition-opacity hover:opacity-70 sm:size-9"
             >
               <Search className="size-4 stroke-[1.5]" />
             </button>
@@ -192,13 +192,13 @@ export function SiteHeader() {
           {/* Center Brand Wordmark */}
           <Link
             href="/"
-            className="whitespace-nowrap font-serif text-base tracking-[0.2em] uppercase transition-opacity hover:opacity-80 sm:text-2xl sm:tracking-[0.26em] lg:text-[26px]"
+            className="whitespace-nowrap font-serif text-[13px] tracking-[0.16em] uppercase transition-opacity hover:opacity-80 sm:text-2xl sm:tracking-[0.26em] lg:text-[26px]"
           >
             MAISON ÉLÉRA
           </Link>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-4 lg:gap-5">
+          <div className="flex items-center gap-1 sm:gap-4 lg:gap-5">
             <button
               type="button"
               onClick={openSearch}
@@ -238,12 +238,12 @@ export function SiteHeader() {
             <Link
               href="/wishlist"
               aria-label={`Wishlist (${wishlistIds.length} saved)`}
-              className="relative inline-flex items-center gap-1.5 p-1.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-75"
+              className="relative inline-flex size-8 items-center justify-center gap-1.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-75 sm:size-auto sm:p-1.5"
             >
               <Heart className="size-4 stroke-[1.5]" />
               <span className="hidden xl:inline">Wishlist</span>
               {wishlistIds.length > 0 && (
-                <span className="flex size-4 items-center justify-center rounded-full bg-champagne text-[9px] font-semibold text-[#0F0E0D]">
+                <span className="absolute top-0.5 right-0.5 flex size-3.5 items-center justify-center rounded-full bg-champagne text-[8px] font-semibold text-[#0F0E0D] sm:static sm:size-4 sm:text-[9px]">
                   {wishlistIds.length}
                 </span>
               )}
@@ -254,7 +254,7 @@ export function SiteHeader() {
               onClick={openCart}
               aria-label={`Shopping Bag (${itemCount} items)`}
               data-testid="header-bag-button"
-              className="relative inline-flex items-center gap-2 p-1.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-75"
+              className="relative inline-flex size-8 items-center justify-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-75 sm:size-auto sm:p-1.5"
             >
               <ShoppingBag className="size-4 stroke-[1.5]" />
               <span className="hidden sm:inline">Bag</span>
@@ -264,7 +264,7 @@ export function SiteHeader() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 data-testid="bag-count-badge"
-                className={`inline-flex min-w-5 items-center justify-center px-1 py-0.5 font-mono text-[10px] ${
+                className={`absolute -top-0.5 -right-0.5 inline-flex min-w-4 items-center justify-center px-1 py-0.2 font-mono text-[9px] sm:static sm:min-w-5 sm:py-0.5 sm:text-[10px] ${
                   isTransparent
                     ? "bg-[#FAF8F5] text-[#0F0E0D]"
                     : "bg-obsidian text-ivory"

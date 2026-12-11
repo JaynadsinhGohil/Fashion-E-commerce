@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   JetBrains_Mono,
@@ -35,6 +35,16 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
   variable: "--font-jetbrains",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0D0C" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maisonelera.example"),

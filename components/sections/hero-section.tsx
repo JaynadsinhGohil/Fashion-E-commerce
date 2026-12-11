@@ -48,7 +48,7 @@ export function HeroSection() {
       {/* Editorial Foreground */}
       <motion.div
         style={prefersReduced ? undefined : { opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-36 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24"
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-28 pb-12 sm:px-8 sm:pt-36 sm:pb-20 lg:px-12 lg:pb-24"
       >
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -56,7 +56,7 @@ export function HeroSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15, ease: LUXURY_EASE }}
-              className="editorial-label mb-5 text-[#C5A880]"
+              className="editorial-label mb-4 text-[#C5A880] sm:mb-5"
             >
               Autumn / Winter 2026 Campaign · Paris
             </motion.p>
@@ -65,7 +65,7 @@ export function HeroSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.25, ease: LUXURY_EASE }}
-              className="editorial-display text-5xl text-[#FAF8F5] sm:text-7xl lg:text-[5.75rem]"
+              className="editorial-display text-[2.65rem] text-[#FAF8F5] sm:text-7xl lg:text-[5.75rem]"
             >
               Elegance,
               <br />

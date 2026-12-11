@@ -59,7 +59,7 @@ export function QuickViewDialog() {
       open={Boolean(quickViewProduct)}
       onOpenChange={(open) => !open && closeQuickView()}
     >
-      <DialogContent className="max-w-3xl gap-0 overflow-hidden border-hairline bg-ivory p-0 text-obsidian sm:rounded-none">
+      <DialogContent className="max-h-[92dvh] max-w-3xl gap-0 overflow-y-auto border-hairline bg-ivory p-0 text-obsidian sm:rounded-none">
         <div className="grid sm:grid-cols-2">
           <div className="relative aspect-[3/4] w-full bg-offwhite">
             <Image

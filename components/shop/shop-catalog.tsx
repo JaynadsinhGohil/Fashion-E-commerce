@@ -171,12 +171,12 @@ export function ShopCatalog() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => setOnlyNewArrivals((v) => !v)}
               aria-pressed={onlyNewArrivals}
-              className={`inline-flex h-11 items-center gap-2 border px-4 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors ${
+              className={`inline-flex h-11 w-full items-center justify-center gap-2 border px-4 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors sm:w-auto ${
                 onlyNewArrivals
                   ? "border-obsidian bg-obsidian text-ivory"
                   : "border-hairline bg-ivory text-obsidian hover:border-obsidian"
@@ -192,7 +192,7 @@ export function ShopCatalog() {
             >
               <SelectTrigger
                 aria-label="Sort products"
-                className="h-11 w-[210px] rounded-none border-hairline bg-ivory text-xs text-obsidian"
+                className="h-11 w-full rounded-none border-hairline bg-ivory text-xs text-obsidian sm:w-[210px]"
               >
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
